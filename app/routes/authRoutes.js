@@ -1,25 +1,48 @@
 const express = require('express');
 const router = express.Router();
 
-// GET /api/auth/check
+// Check authentication
 router.get('/check', (req, res) => {
-  // Add explicit CORS headers
-  res.header('Access-Control-Allow-Origin', req.headers.origin || '*');
-  res.header('Access-Control-Allow-Credentials', 'true');
+  console.log('🔍 Auth check request');
+  console.log('Cookies:', req.cookies);
   
-  // Return a simple response
+  const token = req.cookies?.accessToken;
+  
   res.json({ 
-    authenticated: false, 
-    message: 'Auth endpoint is working',
-    timestamp: new Date().toISOString()
+    success: true, 
+    isAuthenticated: !!token,
+    message: token ? 'User is authenticated' : 'User is not authenticated'
   });
 });
 
-// POST /api/auth/logout
+// Logout
 router.post('/logout', (req, res) => {
-  res.header('Access-Control-Allow-Origin', req.headers.origin || '*');
-  res.header('Access-Control-Allow-Credentials', 'true');
-  res.json({ success: true, message: 'Logged out successfully' });
+  console.log('🚪 Logout request');
+  
+  res.clearCookie('accessToken', {
+    httpOnly: true,
+    secure: true,
+    sameSite: 'lax'
+  });
+  
+  res.clearCookie('refreshToken', {
+    httpOnly: true,
+    secure: true,
+    sameSite: 'lax'
+  });
+  
+  res.json({ 
+    success: true, 
+    message: 'Logged out successfully' 
+  });
+});
+
+// Test route
+router.get('/test', (req, res) => {
+  res.json({ 
+    success: true, 
+    message: 'Auth routes are working!' 
+  });
 });
 
 module.exports = router;

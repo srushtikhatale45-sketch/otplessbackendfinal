@@ -1,49 +1,44 @@
 const { DataTypes } = require('sequelize');
 const { sequelize } = require('../config/database');
 
-const OTP = sequelize.define('OTP', {
-  id: {
-    type: DataTypes.UUID,
-    defaultValue: DataTypes.UUIDV4,
-    primaryKey: true
-  },
-  phoneNumber: {
-    type: DataTypes.STRING,
-    allowNull: false,
-    field: 'phone_number'
-  },
-  otpCode: {
-    type: DataTypes.STRING,
-    allowNull: false,
-    field: 'otp_code'
-  },
-  channel: {
-    type: DataTypes.ENUM('sms', 'whatsapp'),
-    defaultValue: 'sms',
-    field: 'channel'
-  },
-  isVerified: {
-    type: DataTypes.BOOLEAN,
-    defaultValue: false,
-    field: 'is_verified'
-  },
-  expiresAt: {
-    type: DataTypes.DATE,
-    allowNull: false,
-    field: 'expires_at'
-  },
-  attempts: {
-    type: DataTypes.INTEGER,
-    defaultValue: 0
-  },
-  createdAt: {
-    type: DataTypes.DATE,
-    defaultValue: DataTypes.NOW,
-    field: 'created_at'
-  }
-}, {
-  tableName: 'otp_verifications',
-  timestamps: false
-});
-
-module.exports = OTP;
+// Check if sequelize is available
+if (!sequelize) {
+  console.warn('⚠️ Sequelize not available, OTP model will not be defined');
+  module.exports = null;
+} else {
+  const OTP = sequelize.define('OTP', {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    phoneNumber: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    otpCode: {
+      type: DataTypes.STRING(6),
+      allowNull: false,
+    },
+    channel: {
+      type: DataTypes.ENUM('sms', 'whatsapp'),
+      allowNull: false,
+    },
+    isVerified: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: false,
+    },
+    expiresAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+    },
+    attempts: {
+      type: DataTypes.INTEGER,
+      defaultValue: 0,
+    },
+  }, {
+    timestamps: true,
+  });
+  
+  module.exports = OTP;
+}
