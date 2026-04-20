@@ -3,7 +3,7 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:5174',
   'https://otpfrontend-sigma.vercel.app',
-  'https://otpfrontend-sigma.vercel.app/'
+  'https://otpfrontend-sigma.vercel.app'
 ];
 
 const corsOptions = {
@@ -13,7 +13,7 @@ const corsOptions = {
     
     // Check if origin is allowed
     if (allowedOrigins.indexOf(origin) !== -1) {
-      callback(null, true);
+      callback(null, false);
     } else {
       console.log('❌ CORS blocked origin:', origin);
       callback(new Error('Not allowed by CORS'));

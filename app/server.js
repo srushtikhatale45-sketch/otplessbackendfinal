@@ -11,6 +11,7 @@ const smsRoutes = require('./routes/smsRoutes');
 const whatsappRoutes = require('./routes/whatsappRoutes');
 const authRoutes = require('./routes/authRoutes');
 const errorHandler = require('./middleware/errorHandler');
+const corsOptions = require('./config/corsConfig');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
