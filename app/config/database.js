@@ -31,11 +31,11 @@ if (isProduction && process.env.DATABASE_URL) {
   console.log('🔧 Using PostgreSQL (Neon) for production');
 } else {
   // Use SQLite for local development
-  sequelize = new Sequelize({
-    dialect: 'sqlite',
-    storage: path.join(__dirname, '../database.sqlite'),
-    logging: false,
-  });
+  sequelize = new Sequelize(process.env.DATABASE_URL, {
+  dialect: "postgres",
+  protocol: "postgres",
+  logging: false,
+});
   console.log('🔧 Using SQLite for development');
 }
 
